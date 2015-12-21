@@ -16,3 +16,18 @@ Please note that all URLs are relative to your installation directory.
 | api/rankings         | GET       | NO            | Get top 10 characters                          |
 | api/news/archive     | GET       | NO            | Get available news articles                    |
 | api/news/{id}        | GET       | NO            | Get specific news article                      |
+
+---
+
+**Resource URL:** POST /api/user
+
+**Response:** JSON
+
+**Input Validation:**
+```
+'name' => 'required|unique:accounts|max:127',
+'password' => 'required|min:6|max:12',
+'verify'   => 'required|same:password',
+'email'	   => 'required|email|unique:accounts',
+```
+***
