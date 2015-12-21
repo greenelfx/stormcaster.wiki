@@ -30,4 +30,19 @@ Please note that all URLs are relative to your installation directory.
 'verify'   => 'required|same:password',
 'email'	   => 'required|email|unique:accounts',
 ```
-***
+
+---
+
+**Resource URL:** POST /api/user/auth
+
+**Response:** JSON
+
+**Input Validation:**
+```
+'loginfield' => 'required|max:127',
+'password'   => 'required',
+```
+Notes: `loginfield` can be either a username or an email address. This method will return a JWT, to be used for future protected
+ methods.
+
+--
